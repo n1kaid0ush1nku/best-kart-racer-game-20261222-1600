@@ -1,0 +1,36 @@
+/* Lantern Loop Kart page shell: the canvas is the game, this only frames it. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #10182e; }
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(900px 480px at 50% -10%, #2b3a6e 0%, transparent 60%),
+    radial-gradient(700px 420px at 85% 110%, #43305e 0%, transparent 55%),
+    #10182e;
+}
+#stage { width: min(1280px, 100vw); padding: 10px 10px 4px; }
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), 0 0 0 3px #f4b94233;
+  background: #1d3a2a;
+  cursor: pointer;
+}
+#hint {
+  margin: 8px 2px 10px;
+  text-align: center;
+  color: #c9d4f2;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+#hint b { color: #ffd97a; font-weight: 700; }
+/* Screenshot staging (?shot=...): the canvas alone, exactly 1280x720. */
+body.shot { display: block; background: #10182e; }
+body.shot #stage { width: 1280px; padding: 0; }
+body.shot #game { border-radius: 0; box-shadow: none; }
+body.shot #hint { display: none; }
